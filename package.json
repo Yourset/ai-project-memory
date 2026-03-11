@@ -1,0 +1,10 @@
+{
+  "name": "ai-project-memory",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate-memory.js",
+    "test:demo": "node --test demo-repo/src/checkout.test.js"
+  }
+}
