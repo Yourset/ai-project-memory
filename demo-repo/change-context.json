@@ -1,0 +1,23 @@
+{
+  "taskTitle": "Harden checkout helpers and document shipping rule",
+  "goal": "Make address normalization null-safe and clarify the free shipping rule for domestic orders.",
+  "changedFiles": [
+    "demo-repo/src/checkout.js",
+    "demo-repo/src/checkout.test.js"
+  ],
+  "verification": [
+    "node --test demo-repo/src/checkout.test.js",
+    "node scripts/validate-memory.js"
+  ],
+  "decision": {
+    "title": "Keep shipping threshold logic inside checkout helper",
+    "context": "The demo change introduces a domestic free-shipping threshold and needs one obvious place for that rule.",
+    "decision": "Store the threshold in the checkout helper instead of scattering the value across tests and docs.",
+    "consequences": "The rule stays easy to discover, but future configuration work should extract it if business teams need runtime control."
+  },
+  "stableKnowledge": [
+    "demo-repo/src/checkout.js owns checkout helper behavior for shipping fee calculation and address normalization.",
+    "Domestic shipping regions are CN, HK, and MO.",
+    "Domestic orders become free only when subtotal is at least 99."
+  ]
+}
